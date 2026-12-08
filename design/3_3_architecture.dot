@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.55", ranksep="0.8", splines=polyline, fontname="Helvetica", labelloc="t", label="Academic ERP 3.3 - Application and Authentication Architecture", fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.18,0.12", color="#90a4b9"];
+  edge [fontname="Helvetica", fontsize=9, color="#53657d", penwidth=1.3, arrowsize=0.8];
+  browser [label="React Frontend\nCourse list / Student roster\nIndividual & group grading", fillcolor="#eaf2ff"];
+  google [label="Google Identity Platform\nVerified email + profile", fillcolor="#f4edff"];
+  oauth [label="Spring Security OAuth2 Client\nOAuth callback + email allow-list\nADMIN / FACULTY role mapping", fillcolor="#f4edff"];
+  rest [label="Spring Boot REST API\nAuth / Faculty Grading / Admin Summary\nValidation + Global Exception Handler", fillcolor="#eaf2ff"];
+  service [label="Business Services\nCourse ownership checks\nEnrolment checks / transactional bulk grade", fillcolor="#e8f5ed"];
+  repo [label="Spring Data JPA Repositories", fillcolor="#e8f5ed"];
+  db [shape=cylinder, label="H2 local DB\nemployees / courses / students\nfaculty_courses / student_courses / grades", fillcolor="#fff3dd"];
+  browser -> oauth [label="1. Redirect to Google"];
+  oauth -> google [label="2. Authenticate user"];
+  google -> oauth [label="3. Verified identity", style=dashed];
+  oauth -> browser [label="4. One-time code; then bearer token", style=dashed];
+  browser -> rest [label="5. API requests + bearer token"];
+  rest -> service [label="Validated commands"];
+  service -> repo;
+  repo -> db [dir=both, label="Read / write"];
+}

@@ -1,0 +1,51 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-binding-errors: never
+
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  application:
+    name: academic-erp-faculty-grading
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/academic_erp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:sudarshank}
+    password: ${DB_PASSWORD}
+
+  sql:
+    init:
+      mode: never
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8080/login/oauth2/code/google}
+            scope:
+              - openid
+              - profile
+              - email
+
+app:
+  security:
+    allowed-origin: ${APP_ALLOWED_ORIGIN:http://localhost:5173}
+    token-ttl-hours: 8
+  oauth2:
+    admin-email: ${ERP_ADMIN_EMAIL:}
+    frontend-callback-url: ${APP_OAUTH2_FRONTEND_CALLBACK_URL:http://localhost:5173/}

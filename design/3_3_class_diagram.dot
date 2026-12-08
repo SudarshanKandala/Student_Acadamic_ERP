@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.42", ranksep="0.65", splines=ortho, fontname="Helvetica", labelloc="t", label="Academic ERP - Use Case 3.3 Conceptual Class Diagram", fontsize=20];
+  node [shape=plain, fontname="Helvetica"];
+  edge [fontname="Helvetica", fontsize=10, color="#53657d", penwidth=1.4, arrowsize=0.8];
+  Faculty [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dce8f8"><B>Faculty / Employee</B></TD></TR><TR><TD ALIGN="LEFT">employeeId : String {unique}<BR ALIGN="LEFT"/>fullName : String<BR ALIGN="LEFT"/>email : String {unique}<BR ALIGN="LEFT"/>active : Boolean</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f4f7fb"><I>viewAssignedCourses()</I><BR ALIGN="LEFT"/><I>gradeStudent()</I></TD></TR></TABLE> >];
+  Course [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dce8f8"><B>Course</B></TD></TR><TR><TD ALIGN="LEFT">courseId : Long {PK}<BR ALIGN="LEFT"/>courseCode : String {unique}<BR ALIGN="LEFT"/>title : String<BR ALIGN="LEFT"/>credits : Integer<BR ALIGN="LEFT"/>specialization : String<BR ALIGN="LEFT"/>roomNumber : String</TD></TR></TABLE> >];
+  Student [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dce8f8"><B>Student</B></TD></TR><TR><TD ALIGN="LEFT">studentId : Long {PK}<BR ALIGN="LEFT"/>rollNumber : String {unique}<BR ALIGN="LEFT"/>firstName : String<BR ALIGN="LEFT"/>lastName : String<BR ALIGN="LEFT"/>email : String {unique}</TD></TR></TABLE> >];
+  Enrollment [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e0f1e9"><B>StudentCourse / Enrollment</B></TD></TR><TR><TD ALIGN="LEFT">enrollmentId : Long {PK}<BR ALIGN="LEFT"/>courseId : Long {FK}<BR ALIGN="LEFT"/>studentId : Long {FK}<BR ALIGN="LEFT"/>unique(courseId, studentId)</TD></TR></TABLE> >];
+  Grade [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#fff0d7"><B>Grade</B></TD></TR><TR><TD ALIGN="LEFT">gradeId : Long {PK}<BR ALIGN="LEFT"/>marks : Decimal(5,2)<BR ALIGN="LEFT"/>gradedAt : Instant<BR ALIGN="LEFT"/>gradedBy : Faculty {FK}<BR ALIGN="LEFT"/>version : Long</TD></TR></TABLE> >];
+  Faculty -> Course [dir=both, arrowtail=none, arrowhead=none, label=" teaches 0..* / taught by 1..* via Faculty_Courses"];
+  Course -> Enrollment [dir=both, arrowtail=none, arrowhead=none, label=" has 0..* enrolments"];
+  Student -> Enrollment [dir=both, arrowtail=none, arrowhead=none, label=" has 0..* enrolments"];
+  Enrollment -> Grade [dir=both, arrowtail=none, arrowhead=none, label=" has 0..1 current grade"];
+  Faculty -> Grade [dir=forward, arrowhead=normal, label=" records 0..* grades"];
+}

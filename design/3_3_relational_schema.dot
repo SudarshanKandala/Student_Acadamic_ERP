@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.75", splines=ortho, fontname="Helvetica", labelloc="t", label="Academic ERP - Use Case 3.3 Logical OR Mapping", fontsize=20];
+  node [shape=plain, fontname="Helvetica"];
+  edge [fontname="Helvetica", fontsize=10, color="#53657d", penwidth=1.35, arrowsize=0.8];
+  Employees [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dce8f8"><B>EMPLOYEES</B></TD></TR><TR><TD ALIGN="LEFT">PK id : BIGINT<BR ALIGN="LEFT"/>UQ employee_id : VARCHAR(32)<BR ALIGN="LEFT"/>first_name, last_name<BR ALIGN="LEFT"/>UQ email : VARCHAR(180)<BR ALIGN="LEFT"/>password_hash, active</TD></TR></TABLE> >];
+  Courses [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dce8f8"><B>COURSES</B></TD></TR><TR><TD ALIGN="LEFT">PK id : BIGINT<BR ALIGN="LEFT"/>UQ course_code : VARCHAR(24)<BR ALIGN="LEFT"/>title, credits<BR ALIGN="LEFT"/>specialization, room_number</TD></TR></TABLE> >];
+  Students [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dce8f8"><B>STUDENTS</B></TD></TR><TR><TD ALIGN="LEFT">PK id : BIGINT<BR ALIGN="LEFT"/>UQ roll_number : VARCHAR(32)<BR ALIGN="LEFT"/>first_name, last_name<BR ALIGN="LEFT"/>UQ email : VARCHAR(180)</TD></TR></TABLE> >];
+  FacultyCourses [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e0f1e9"><B>FACULTY_COURSES</B></TD></TR><TR><TD ALIGN="LEFT">PK, FK course_id references courses.id<BR ALIGN="LEFT"/>PK, FK faculty_id references employees.id</TD></TR></TABLE> >];
+  StudentCourses [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#e0f1e9"><B>STUDENT_COURSES</B></TD></TR><TR><TD ALIGN="LEFT">PK id : BIGINT<BR ALIGN="LEFT"/>FK course_id references courses.id<BR ALIGN="LEFT"/>FK student_id references students.id<BR ALIGN="LEFT"/>UQ(course_id, student_id)</TD></TR></TABLE> >];
+  Grades [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#fff0d7"><B>GRADES</B></TD></TR><TR><TD ALIGN="LEFT">PK id : BIGINT<BR ALIGN="LEFT"/>UQ, FK enrollment_id references student_courses.id<BR ALIGN="LEFT"/>marks : DECIMAL(5,2)<BR ALIGN="LEFT"/>FK graded_by_faculty_id references employees.id<BR ALIGN="LEFT"/>graded_at, version</TD></TR></TABLE> >];
+  Courses -> FacultyCourses [arrowhead=none, label="1"];
+  Employees -> FacultyCourses [arrowhead=none, label="1"];
+  Courses -> StudentCourses [arrowhead=none, label="1"];
+  Students -> StudentCourses [arrowhead=none, label="1"];
+  StudentCourses -> Grades [arrowhead=none, label="1 : 0..1"];
+  Employees -> Grades [arrowhead=none, style=dashed, label="graded by"];
+}
